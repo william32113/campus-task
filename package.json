@@ -1,0 +1,19 @@
+{
+  "name": "campus-task",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
