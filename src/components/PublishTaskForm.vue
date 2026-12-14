@@ -5,6 +5,7 @@ const props = defineProps({
   modelValue: { type: Object, required: true },
   categories: { type: Array, required: true },
   minDate: { type: String, required: true },
+  busy: Boolean,
 })
 
 const emit = defineEmits(['update:modelValue', 'publish', 'suggest', 'cancel'])
@@ -144,10 +145,12 @@ function updateField(field, value) {
       </label>
     </div>
 
-    <p class="prototype-note">發布後儲存在此瀏覽器，其他使用者暫時無法看見。</p>
+    <slot name="storage-note">
+      <p class="prototype-note">發布後儲存在此瀏覽器，其他使用者暫時無法看見。</p>
+    </slot>
     <div class="modal-actions">
-      <button type="button" class="button secondary" @click="emit('cancel')">取消</button>
-      <button type="submit" class="button primary"><Plus :size="17" />確認發布</button>
+      <button type="button" class="button secondary" :disabled="busy" @click="emit('cancel')">取消</button>
+      <button type="submit" class="button primary" :disabled="busy"><Plus :size="17" />{{ busy ? '發布中…' : '確認發布' }}</button>
     </div>
   </form>
 </template>

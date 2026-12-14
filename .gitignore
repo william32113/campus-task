@@ -6,3 +6,10 @@ dist/
 *.tgz
 *.tar.gz
 *.log
+.venv/
+.venv-win/
+__pycache__/
+.pytest_cache/
+.vscode/
+*.pyc
+!.env.example

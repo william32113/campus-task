@@ -7,6 +7,53 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap');
 
+/* 共用後端的連線提示與發案者驗收清單 */
+.connection-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  font-size: 0.875rem;
+}
+
+.my-task {
+  flex-wrap: wrap;
+}
+
+.applicant-list {
+  flex-basis: 100%;
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+
+.applicant-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 18px;
+}
+
+.applicant-row > div {
+  flex: 1;
+  min-width: 180px;
+}
+
+.applicant-row .status-pill {
+  margin-left: 12px;
+}
+
+.applicant-row p {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
 /* 基本設定：字型、主色與全站預設值 */
 
 :root {

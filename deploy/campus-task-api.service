@@ -1,0 +1,28 @@
+[Unit]
+Description=Campus Task API
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=campus-task
+Group=campus-task
+WorkingDirectory=/opt/campus_task/backend
+EnvironmentFile=/etc/campus_task/api.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/campus_task/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile /etc/campus_task/tls/privkey.pem --ssl-certfile /etc/campus_task/tls/fullchain.pem --no-proxy-headers --limit-concurrency 40 --timeout-keep-alive 5
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+MemoryHigh=384M
+MemoryMax=768M
+CPUQuota=100%
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target
