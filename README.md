@@ -1,4 +1,4 @@
-﻿# 校內派工 Campus Task
+# 校內派工 Campus Task
 
 Vue 3 前端、FastAPI 後端，資料庫使用 MariaDB。
 
@@ -53,12 +53,12 @@ VITE_API_URL=http://127.0.0.1:8000
 - [src/style.css](./src/style.css)：共用樣式與響應式版面。
 - [backend/app/](./backend/app/)：API、資料表、欄位驗證與資料庫連線。
 - [backend/tests/](./backend/tests/)：跨帳號流程、權限、名額競爭與登入測試。
-- [deploy/](./deploy/)：VPS 服務設定及維護說明。
+- [deploy/](./deploy/)：發布設定說明。
 
-## 部署
+## 發布
 
 推送至 `main` 後，GitHub Actions 會自動更新 Pages。GitHub 儲存庫變數 `VITE_API_URL` 決定前端使用的 API 網址；變數留空時發布單機展示版。
 
-API 部署在獨立服務 `campus-task-api`，使用專用 MariaDB 資料庫與帳號。部署、備份和期末移除方式見 [deploy/README.md](./deploy/README.md)。
+發布設定見 [deploy/README.md](./deploy/README.md)。
 
-密碼與資料庫連線放在未追蹤的環境檔或 VPS，不能提交到 Git。前端的 `VITE_` 變數會公開，只能放 API 網址等公開資訊。
+密碼與資料庫連線放在未追蹤的環境檔，不能提交到 Git。前端的 `VITE_` 變數會公開，只能放 API 網址等公開資訊。

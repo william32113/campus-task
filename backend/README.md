@@ -18,7 +18,7 @@ Copy-Item backend/.env.example backend/.env
 
 API 文件：http://127.0.0.1:8000/docs
 
-啟動時只在指定資料庫建立缺少的資料表。不要填入遊戲資料庫連線。環境檔、虛擬環境及密碼都不提交到 GitHub。
+啟動時只在指定資料庫建立缺少的資料表。環境檔、虛擬環境及密碼都不提交到 GitHub。
 
 ## API
 
@@ -45,8 +45,4 @@ API 文件：http://127.0.0.1:8000/docs
 .\.venv-win\Scripts\python.exe -m pytest backend/tests -q
 ```
 
-測試會清空測試資料庫中的資料；測試程式會拒絕連到其他資料庫名稱。不要讓測試帳號取得正式或遊戲資料庫權限。
-
-## 搬移
-
-使用 `mariadb-dump` 匯出專題資料庫，在新主機匯入。安裝相依套件、修改 `DATABASE_URL` 與 `CORS_ORIGINS`，再設定 HTTPS。若 API 網址改變，更新 GitHub 的 `VITE_API_URL` 變數並重新部署前端。
+測試會清空測試資料庫中的資料；測試程式會拒絕連到其他資料庫名稱。不要讓測試帳號取得正式資料庫權限。
