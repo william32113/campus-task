@@ -34,6 +34,7 @@ VITE_API_URL=http://127.0.0.1:8000
 
 ## 功能
 
+- 手機與電腦版排版，手機提供底部導覽。
 - 任務搜尋、分類、地點、時間、急件與服務時數篩選。
 - 帳號註冊、登入、登出。
 - 發布、接單、開始任務、提交成果、發案者驗收、雙向評價。
@@ -51,6 +52,8 @@ VITE_API_URL=http://127.0.0.1:8000
 - [src/components/LoginForm.vue](./src/components/LoginForm.vue)：註冊與登入表單。
 - [src/services/api.js](./src/services/api.js)：API 請求與分頁登入狀態。
 - [src/style.css](./src/style.css)：共用樣式與響應式版面。
+- [src/mobile.css](./src/mobile.css)：手機版排版、表單及觸控區域。
+- [src/components/MobileNavigation.vue](./src/components/MobileNavigation.vue)：手機底部導覽。
 - [backend/app/](./backend/app/)：API、資料表、欄位驗證與資料庫連線。
 - [backend/tests/](./backend/tests/)：跨帳號流程、權限、名額競爭與登入測試。
 - [deploy/](./deploy/)：發布設定說明。

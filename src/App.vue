@@ -1,10 +1,11 @@
 <script setup>
 import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue'
 import LoginForm from './components/LoginForm.vue'
+import MobileNavigation from './components/MobileNavigation.vue'
 import { api, apiEnabled } from './services/api.js'
 import TaskCard from './components/TaskCard.vue'
 import PublishTaskForm from './components/PublishTaskForm.vue'
-import { Search, Plus, LayoutGrid, BriefcaseBusiness, Clock3, ShieldCheck, Bell, ChevronDown, MapPin, Users, Star, X, Check, BookOpen, ClipboardList, HeartHandshake, ShoppingBag, SlidersHorizontal, CalendarDays, GraduationCap, LogOut, Menu, CheckCheck, Download, CircleHelp, Leaf, Wallet, CheckCircle2, UserRound, Compass, CircleCheck, MessageCircle } from 'lucide-vue-next'
+import { Search, Plus, LayoutGrid, BriefcaseBusiness, Clock3, ShieldCheck, Bell, ChevronDown, MapPin, Users, Star, X, Check, BookOpen, ClipboardList, HeartHandshake, ShoppingBag, SlidersHorizontal, CalendarDays, GraduationCap, LogOut, CheckCheck, Download, CircleHelp, Leaf, Wallet, CheckCircle2, UserRound, Compass, CircleCheck, MessageCircle } from 'lucide-vue-next'
 
 const icons = { 跑腿代辦: ShoppingBag, 活動支援: Users, 問卷研究: ClipboardList, 二手好物: BookOpen, 專業協助: GraduationCap }
 const categories = ['全部任務', ...Object.keys(icons)]
@@ -36,7 +37,6 @@ const urgentOnly = ref(false)
 const modal = ref(null)
 const selected = ref(null)
 const notificationOpen = ref(false)
-const mobileMenu = ref(false)
 const toast = ref('')
 const activeTab = ref('accepted')
 const rating = ref(5)
@@ -180,7 +180,11 @@ function persist() {
   localStorage.setItem('campus-profile-v1', JSON.stringify(profile.value))
 }
 function tell(message) { toast.value = message; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.value = '', 4500) }
-function navigate(next) { view.value = next; mobileMenu.value = false }
+function navigate(next) {
+  view.value = next
+  notificationOpen.value = false
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
 function openTask(task) { selected.value = task; modal.value = 'detail' }
 function requireLogin() { if (profile.value) return true; modal.value = 'login'; return false }
 async function login(credentials) {
@@ -335,7 +339,7 @@ function exportHours() {
 
 <template>
   <div class="app-shell">
-    <aside class="sidebar" :class="{ 'mobile-open': mobileMenu }">
+    <aside class="sidebar">
       <a class="brand" href="#" @click.prevent="navigate('explore')"><span class="brand-icon"><GraduationCap :size="25" /></span><span>校內派工<small>CAMPUS TASK</small></span></a>
       <div class="campus-select"><span class="campus-dot"></span>輔仁大學 <span class="campus-tag">校園專區</span></div>
       <div class="nav-caption">你的校園工作站</div>
@@ -349,9 +353,8 @@ function exportHours() {
       <div class="sidebar-bottom"><div class="demo-label"><span></span>專題展示・互動原型</div><button class="profile" @click="profile ? modal='account' : modal='login'"><span class="avatar avatar-user">{{ profile ? '我' : '訪' }}</span><span><strong>{{ profile?.name || '訪客同學' }}</strong><small>{{ profile ? (apiEnabled ? '專題測試帳號' : '體驗帳號') : '登入，開始校園任務' }}</small></span><ChevronDown :size="16" /></button></div>
     </aside>
 
-    <div v-if="mobileMenu" class="mobile-shade" @click="mobileMenu=false"></div>
     <div class="workspace">
-      <header class="topbar"><div class="breadcrumb"><button class="mobile-toggle icon-button" aria-label="開啟選單" @click="mobileMenu=!mobileMenu"><Menu :size="22" /></button><span>校園工作站</span><span class="slash">/</span><strong>{{ {explore:'探索任務',my:'我的任務',hours:'時數與收入',credit:'信用與評價'}[view] }}</strong></div><div class="header-actions"><span class="school-verified"><ShieldCheck :size="16" /> 輔大校園專區</span><div class="notification-wrap"><button class="icon-button" aria-label="通知" @click="notificationOpen=!notificationOpen"><Bell :size="21" /><span class="notification-dot"></span></button><div v-if="notificationOpen" class="notification-panel"><strong>校園通知</strong><p>歡迎來到校內派工！接單與任務更新會在這裡提醒你。</p><small>目前為展示模式，沒有外部即時通知。</small></div></div><span class="header-divider"></span><button class="avatar avatar-user" aria-label="帳號" @click="profile ? modal='account' : modal='login'">{{ profile ? '我' : '訪' }}</button></div></header>
+      <header class="topbar"><div class="breadcrumb"><span class="mobile-brand" aria-hidden="true"><GraduationCap :size="24" /></span><span>校園工作站</span><span class="slash">/</span><strong>{{ {explore:'探索任務',my:'我的任務',hours:'時數與收入',credit:'信用與評價'}[view] }}</strong></div><div class="header-actions"><span class="school-verified"><ShieldCheck :size="16" /> 輔大校園專區</span><div class="notification-wrap"><button class="icon-button" aria-label="通知" @click="notificationOpen=!notificationOpen"><Bell :size="21" /><span class="notification-dot"></span></button><div v-if="notificationOpen" class="notification-panel"><strong>校園通知</strong><p>歡迎來到校內派工！接單與任務更新會在這裡提醒你。</p><small>目前為展示模式，沒有外部即時通知。</small></div></div><span class="header-divider"></span><button class="avatar avatar-user" aria-label="帳號" @click="profile ? modal='account' : modal='login'">{{ profile ? '我' : '訪' }}</button></div></header>
 
       <main>
         <div v-if="apiEnabled" class="connection-banner" role="status">
@@ -397,6 +400,8 @@ function exportHours() {
         <footer class="site-footer"><span><GraduationCap :size="17" /> CAMPUS TASK</span><span>串起每一個校園需要。</span><button @click="modal='about'">關於校內派工</button></footer>
       </main>
     </div>
+
+    <MobileNavigation :active-view="view" @navigate="navigate" />
 
     <div v-if="modal" class="modal-backdrop" @click.self="!busy && (modal=null)" @keydown.esc="!busy && (modal=null)"><section class="modal" :class="{'wide-modal':modal==='publish'}" role="dialog" aria-modal="true" :aria-label="{detail:'任務詳情',publish:'發布任務',login:apiEnabled?'登入帳號':'登入體驗帳號',review:'任務評價',guide:'使用指南',about:'關於校內派工',account:'我的帳號',submit:'提交成果'}[modal]"><button class="modal-close icon-button" :disabled="busy" aria-label="關閉視窗" @click="modal=null"><X :size="22" /></button>
       <template v-if="modal==='detail' && selected"><span class="category-badge" :class="selected.color"><component :is="icons[selected.category]" :size="15" />{{ selected.category }}</span><h2>{{ selected.title }}</h2><div class="detail-owner"><span class="avatar" :class="'avatar-'+selected.color">{{ selected.initials }}</span><span>{{ selected.owner }}</span><span class="rating"><Star :size="14" fill="currentColor" />{{ selected.rating }}</span></div><div class="detail-facts"><div><MapPin :size="18" /><span>任務地點<strong>{{ selected.location }}</strong></span></div><div><CalendarDays :size="18" /><span>日期與時間<strong>{{ selected.date }}<br>{{ selected.time }}</strong></span></div><div><Users :size="18" /><span>任務名額<strong>{{ selected.joined }} / {{ selected.total }} 人</strong></span></div><div><Wallet :size="18" /><span>{{ selected.category==='二手好物'?'商品售價':'每人報酬' }}<strong>NT$ {{ money(selected.reward) }}</strong></span></div></div><h3 class="detail-section-title">任務內容</h3><p class="detail-description">{{ selected.description }}</p><div v-if="selected.service" class="info-banner"><Leaf :size="18" />完成可累積 {{ selected.duration }} 小時體驗服務紀錄</div><p v-if="selected.category==='二手好物'" class="prototype-note">這是一筆二手商品交易，金額為售價，並非接案收入。</p><div class="modal-actions"><button class="button secondary" @click="modal=null">再看看</button><button class="button primary" :disabled="busy || selected.mine || !!assignmentFor(selected.id) || selected.joined>=selected.total" @click="accept">{{ selected.mine?'這是我發布的任務':assignmentFor(selected.id)?'已加入這個任務':selected.joined>=selected.total?'名額已滿':selected.category==='二手好物'?'預約商品':'我要接單' }}</button></div></template>

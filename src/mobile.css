@@ -1,0 +1,357 @@
+/* 手機版調整集中在這裡，桌面版沿用 style.css。 */
+.mobile-navigation,
+.mobile-brand {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* 底部導覽取代側欄，預留瀏海與底部手勢區。 */
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: auto;
+    min-height: 64px;
+    padding: env(safe-area-inset-top, 0px) 16px 0;
+  }
+
+  .breadcrumb {
+    gap: 10px;
+    font-size: .875rem;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #edf3e9;
+    color: #365c40;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .icon-button,
+  .header-actions > .avatar {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mobile-navigation {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: #fff;
+    box-shadow: 0 -4px 20px #163e3208;
+  }
+
+  .mobile-navigation button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 54px;
+    border-radius: 10px;
+    color: #737f76;
+    font-size: .6875rem;
+  }
+
+  .mobile-navigation button[aria-current='page'] {
+    background: #edf3e9;
+    color: #315a3a;
+    font-weight: 700;
+  }
+
+  main {
+    padding: 20px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .connection-banner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    padding: 6px 12px;
+    font-size: .75rem;
+  }
+
+  .connection-banner span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .text-button,
+  .hero-link,
+  .site-footer button {
+    min-height: 44px;
+  }
+
+  /* 首頁文字保持完整行寬，插圖只留在右下角。 */
+  .page-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .page-heading > div {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  .page-heading p {
+    max-width: none;
+  }
+
+  .page-heading > .button {
+    flex-shrink: 0;
+  }
+
+  .button {
+    min-height: 44px;
+  }
+
+  .hero {
+    min-height: 0;
+    isolation: isolate;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 24px 20px;
+  }
+
+  .hero h2 {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+
+  .hero-copy > p {
+    font-size: .8125rem;
+  }
+
+  .campus-art {
+    position: absolute;
+    right: -35px;
+    bottom: -40px;
+    width: 170px;
+    min-width: 0;
+    height: 170px;
+    opacity: .18;
+    pointer-events: none;
+  }
+
+  .floating-tag,
+  .art-spark,
+  .art-orbit {
+    display: none;
+  }
+
+  .overview > div {
+    padding: 0 8px;
+    min-width: 0;
+  }
+
+  .overview small {
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  /* 分類可橫向滑動；搜尋和篩選分行，避免擠在一起。 */
+  .category-tabs > button {
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 10px 0;
+  }
+
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-box,
+  .filter-toggle {
+    grid-column: 1 / -1;
+  }
+
+  .search-box,
+  .select-wrap,
+  .filter-toggle {
+    min-width: 0;
+    height: 46px;
+  }
+
+  .search-box input,
+  .select-wrap select,
+  .results-row select {
+    font-size: 1rem;
+  }
+
+  .select-wrap select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .select-wrap svg {
+    flex-shrink: 0;
+  }
+
+  .filter-toggle {
+    justify-content: center;
+    font-size: .875rem;
+  }
+
+  .results-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .results-row > div,
+  .results-row > label {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .urgent-filter,
+  .results-row select {
+    min-height: 44px;
+  }
+
+  .task-card {
+    padding: 20px 18px 0;
+  }
+
+  .card-top,
+  .task-meta,
+  .card-reward {
+    flex-wrap: wrap;
+  }
+
+  .task-meta {
+    gap: 10px 16px;
+  }
+
+  .task-card h3,
+  .owner,
+  .my-task h3,
+  .record-list strong {
+    overflow-wrap: anywhere;
+  }
+
+  .task-excerpt {
+    font-size: .875rem;
+  }
+
+  .my-task-main,
+  .applicant-row > div {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .my-task p,
+  .my-task-action,
+  .trust-card,
+  .record-list article {
+    flex-wrap: wrap;
+  }
+
+  .my-task p > span {
+    margin-left: 0;
+  }
+
+  .my-task-action {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* 表單使用單欄，保留輸入空間；對話框可在短螢幕中捲動。 */
+  .modal-backdrop {
+    padding: 12px 12px max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal {
+    padding: 28px 20px 20px;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+    scroll-padding-block: 20px;
+  }
+
+  .modal h2 {
+    padding-right: 28px;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-close {
+    top: 8px;
+    right: 8px;
+  }
+
+  .form-grid,
+  .three-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .form-field,
+  .three-col .form-field {
+    min-width: 0;
+    font-size: .875rem;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    min-width: 0;
+    min-height: 46px;
+    max-width: 100%;
+  }
+
+  .form-checks {
+    flex-wrap: wrap;
+  }
+
+  .form-checks label,
+  .suggest-button {
+    min-height: 44px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .modal-actions .button {
+    flex: 1 1 110px;
+  }
+
+  .detail-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-facts strong {
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-description {
+    overflow-wrap: anywhere;
+  }
+
+  .toast-message {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100% - 32px);
+  }
+}
