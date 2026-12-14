@@ -19,8 +19,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import Base, engine, get_db
-from .models import Assignment, LoginSession, Review, Task, User, utcnow
-from .schemas import Credentials, Rating, Registration, Submission, TaskCreate
+from .geolocation import LOCATIONS, MAX_ACCURACY_METERS, RADIUS_METERS, check_in_rule, distance_meters
+from .models import Assignment, CheckIn, LoginSession, Review, Task, User, utcnow
+from .schemas import CheckInPosition, Credentials, Rating, Registration, Submission, TaskCreate
 
 Db = Annotated[Session, Depends(get_db)]
 bearer = HTTPBearer(auto_error=False)
@@ -134,6 +135,7 @@ def task_data(db, task, user=None):
         'rating': f'{average:.1f}' if average is not None else '尚無評價',
         'posted': task.created_at.strftime('%m/%d %H:%M UTC'),
         'mine': bool(user and task.owner_id == user.id),
+        'checkInRule': check_in_rule(task.location),
     }
 
 
@@ -143,6 +145,7 @@ def assignment_data(db, assignment, user):
     reviews = db.scalars(select(Review).where(Review.assignment_id == assignment.id)).all()
     worker_review = next((r.rating for r in reviews if r.reviewer_id == worker.id), None)
     owner_review = next((r.rating for r in reviews if r.reviewer_id == task.owner_id), None)
+    check_in = db.get(CheckIn, assignment.id)
     return {
         'id': assignment.id, 'taskId': task.id, 'workerId': worker.id,
         'workerName': worker.name, 'status': assignment.status,
@@ -150,6 +153,11 @@ def assignment_data(db, assignment, user):
         'finishedAt': assignment.finished_at.isoformat() + 'Z' if assignment.finished_at else None,
         'submission': assignment.submission, 'rating': worker_review,
         'ownerRating': owner_review, 'task': task_data(db, task, user),
+        'checkIn': {
+            'method': check_in.method,
+            'distanceMeters': round(check_in.distance_meters) if check_in.distance_meters is not None else None,
+            'accuracyMeters': round(check_in.accuracy_meters) if check_in.accuracy_meters is not None else None,
+        } if check_in else None,
     }
 
 
@@ -246,12 +254,31 @@ def my_applicants(db: Db, user: CurrentUser):
 
 
 @app.post('/assignments/{assignment_id}/start')
-def start_task(assignment_id: int, db: Db, user: CurrentUser):
+def start_task(assignment_id: int, db: Db, user: CurrentUser, data: CheckInPosition | None = None):
     assignment = locked_assignment(db, assignment_id)
     if assignment.worker_id != user.id:
         fail(403, '只有接單者可以開始任務。')
     if assignment.status != '待執行':
         fail(409, '這個任務目前不能開始。')
+    task = db.get(Task, assignment.task_id)
+    if task.location == '線上任務':
+        check_in = CheckIn(assignment_id=assignment.id, method='online')
+    else:
+        target = LOCATIONS.get(task.location)
+        if not target:
+            fail(422, '這個任務地點尚未設定打卡位置，請聯絡發案者。')
+        if data is None:
+            fail(422, '實體任務需要定位後才能打卡。')
+        age = time.time() - data.capturedAt
+        if age > 120 or age < -15:
+            fail(422, '定位資料已過期或裝置時間不正確，請重新定位。')
+        if data.accuracy > MAX_ACCURACY_METERS:
+            fail(422, '定位誤差超過 100 公尺，請到戶外或開啟精確位置後重試。')
+        distance = distance_meters(data.latitude, data.longitude, target[0], target[1])
+        if distance > RADIUS_METERS:
+            fail(422, f'距離任務地點約 {round(distance)} 公尺，請到 150 公尺範圍內再打卡。')
+        check_in = CheckIn(assignment_id=assignment.id, method='geolocation', distance_meters=distance, accuracy_meters=data.accuracy)
+    db.add(check_in)
     assignment.status = '執行中'
     assignment.started_at = utcnow()
     db.commit()

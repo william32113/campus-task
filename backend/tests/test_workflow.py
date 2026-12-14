@@ -1,5 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+import time
+
+from app.geolocation import LOCATIONS
 
 
 def register(client, username):
@@ -32,7 +35,10 @@ def test_complete_two_account_workflow_and_permissions(client):
     assert client.post(f'/tasks/{task_id}/accept', headers=stranger).status_code == 409
     assert client.post(f'/assignments/{assignment_id}/start', headers=stranger).status_code == 403
     assert client.post(f'/assignments/{assignment_id}/submit', headers=worker, json={'text': '已完成'}).status_code == 409
-    assert client.post(f'/assignments/{assignment_id}/start', headers=worker).status_code == 200
+    latitude, longitude, _ = LOCATIONS['國璽樓']
+    assert client.post(f'/assignments/{assignment_id}/start', headers=worker, json={
+        'latitude': latitude, 'longitude': longitude, 'accuracy': 10, 'capturedAt': time.time(),
+    }).status_code == 200
     assert client.post(f'/assignments/{assignment_id}/submit', headers=worker, json={'text': '報到與場地復原已完成。'}).status_code == 200
     assert client.post(f'/assignments/{assignment_id}/approve', headers=worker).status_code == 403
     assert client.post(f'/assignments/{assignment_id}/reviews', headers=worker, json={'rating': 5}).status_code == 409

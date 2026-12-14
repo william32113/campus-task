@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .geolocation import LOCATIONS
+
 
 class Credentials(BaseModel):
     username: str = Field(min_length=3, max_length=32, pattern=r'^[a-zA-Z0-9_]+$')
@@ -39,6 +41,22 @@ class TaskCreate(BaseModel):
     total: int = Field(ge=1, le=100)
     service: bool = False
     urgent: bool = False
+
+    @field_validator('location')
+    @classmethod
+    def supported_location(cls, value):
+        if value != '線上任務' and value not in LOCATIONS:
+            raise ValueError('請選擇校園地點或線上任務')
+        return value
+
+
+class CheckInPosition(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False, strict=True)
+
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    accuracy: float = Field(ge=0, le=100000)
+    capturedAt: float = Field(gt=0)
 
 
 class Submission(BaseModel):

@@ -30,12 +30,18 @@ API 文件：http://127.0.0.1:8000/docs
 | GET / POST | `/tasks` | 任務列表／發布 |
 | POST | `/tasks/{id}/accept` | 接單 |
 | GET | `/me/assignments`、`/me/applicants` | 我接的任務／我發布任務的接單者 |
-| POST | `/assignments/{id}/start` | 接單者開始任務 |
+| POST | `/assignments/{id}/start` | 接單者定位打卡／開始線上任務 |
 | POST | `/assignments/{id}/submit` | 接單者提交完成說明 |
 | POST | `/assignments/{id}/approve` | 發案者驗收 |
 | POST | `/assignments/{id}/reviews` | 雙方各自評價一次 |
 
 需要登入的請求帶 `Authorization: Bearer <token>`。開始與完成時間由伺服器記錄；成果通過驗收後才能評價。
+
+## 定位打卡
+
+實體任務的 `/assignments/{id}/start` 需帶入 `latitude`、`longitude`、`accuracy`（公尺）及 `capturedAt`（Unix 秒）。後端檢查位置範圍、有限數值、定位精度與時間；只接受 2 分鐘內、最多超前 15 秒的定位資料。距離上限為 150 公尺，誤差上限為 100 公尺。線上任務可不帶本文。
+
+成功時在新增的 `check_ins` 表記錄方式、距離、精度與伺服器時間，不保存經緯度。舊任務的開始紀錄保持原樣，不會補成已定位。失敗不會改變任務狀態。
 
 ## 測試
 

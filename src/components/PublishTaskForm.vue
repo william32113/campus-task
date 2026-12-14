@@ -49,6 +49,12 @@ function updateField(field, value) {
       </label>
     </div>
 
+    <p class="prototype-note">
+      {{ modelValue.location === '線上任務'
+        ? '線上任務免定位，可直接開始。'
+        : '實體任務需在地點周圍 150 公尺內定位打卡，定位誤差須在 100 公尺內。' }}
+    </p>
+
     <div class="form-field">
       <div class="label-row">
         <label for="task-description">任務內容</label>

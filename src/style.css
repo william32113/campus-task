@@ -54,6 +54,13 @@
   line-height: 1.8;
 }
 
+.my-task .check-in-record {
+  display: block;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+
 /* 基本設定：字型、主色與全站預設值 */
 
 :root {

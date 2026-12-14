@@ -73,3 +73,13 @@ class Review(Base):
     recipient_id: Mapped[int] = mapped_column(ForeignKey('users.id'), index=True)
     rating: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class CheckIn(Base):
+    __tablename__ = 'check_ins'
+
+    assignment_id: Mapped[int] = mapped_column(ForeignKey('assignments.id'), primary_key=True)
+    method: Mapped[str] = mapped_column(String(20))
+    distance_meters: Mapped[float | None] = mapped_column(Float, nullable=True)
+    accuracy_meters: Mapped[float | None] = mapped_column(Float, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
