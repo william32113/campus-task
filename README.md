@@ -45,9 +45,13 @@ npm run dev
 
 ## 程式結構
 
-- [src/App.vue](./src/App.vue)：頁面與互動流程。
+- [src/App.vue](./src/App.vue)：整體版面、任務資料、頁面切換與發布／接單流程。
+- [src/components/TaskCard.vue](./src/components/TaskCard.vue)：單筆任務卡片，透過 `props` 接收資料、`open` 事件開啟詳情。
+- [src/components/PublishTaskForm.vue](./src/components/PublishTaskForm.vue)：發布表單，透過 `v-model` 更新草稿，並以事件通知發布、套用範本或取消。
 - [src/style.css](./src/style.css)：介面樣式與響應式排版。
 - [src/main.js](./src/main.js)：應用入口。
 - [vite.config.js](./vite.config.js)：Vue 建置設定。
 
 圖示使用 Lucide，校園主視覺以 SVG 製作。Google Fonts 無法連線時會使用系統字型。
+
+任務資料與瀏覽器儲存目前集中在主元件，子元件只負責畫面與輸入。調整卡片外觀可修改任務卡片元件，調整發布欄位則修改表單元件；後續串接 API 時，再調整主元件的資料處理。
