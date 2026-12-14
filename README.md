@@ -2,6 +2,8 @@
 
 校內派工專題，使用 Vue 3 開發。目前完成前端，尚未串接後端，資料暫存在瀏覽器。
 
+網頁展示：https://william32113.github.io/campus-task/
+
 ## 啟動
 
 需要 Node.js 22.12 以上（或 Node.js 24）。
@@ -12,6 +14,8 @@ npm run dev
 ```
 
 開啟終端機顯示的本機網址。正式靜態檔案以 `npm run build` 建置，輸出至 `dist/`；可用 `npm run preview` 預覽。
+
+推送至 `main` 後，GitHub Actions 會自動建置並部署至 GitHub Pages。線上版的任務資料同樣只存在各自的瀏覽器，不會同步。
 
 ## 已實作
 
